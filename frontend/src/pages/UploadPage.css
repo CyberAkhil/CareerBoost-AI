@@ -1,0 +1,184 @@
+.upload-page { min-height: 100vh; padding: var(--space-3xl) 0; position: relative; }
+
+.upload-glow {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.upload-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-md);
+}
+
+.upload-sub {
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.upload-content {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Drop Zone ──────────────────────────────────────────────── */
+.drop-zone {
+  padding: var(--space-3xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 2px dashed var(--border-default) !important;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl) !important;
+}
+
+.drop-zone:hover {
+  border-color: var(--color-primary) !important;
+  background: rgba(124, 58, 237, 0.05) !important;
+  transform: none !important;
+}
+
+.drop-zone.dragging {
+  border-color: var(--color-primary) !important;
+  background: rgba(124, 58, 237, 0.1) !important;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.3) !important;
+}
+
+.drop-zone.has-file {
+  border-style: solid !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  background: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* Idle state */
+.upload-idle { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
+.upload-icon { font-size: 3.5rem; }
+.upload-prompt { font-size: 1.0625rem; color: var(--text-primary); }
+.upload-prompt-sub { font-size: 0.875rem; color: var(--text-muted); }
+
+/* Loading state */
+.upload-loading { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
+.upload-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(124, 58, 237, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.upload-loading-text { font-weight: 600; font-size: 1rem; }
+.upload-loading-sub { font-size: 0.875rem; color: var(--text-muted); }
+
+/* Success state */
+.upload-success { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+.success-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.2);
+  border: 2px solid var(--color-success);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: var(--color-success);
+  font-weight: 700;
+}
+.success-filename { font-weight: 600; font-size: 1rem; }
+.success-size { font-size: 0.875rem; color: var(--text-muted); }
+
+/* ── Error ──────────────────────────────────────────────────── */
+.upload-error {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  font-size: 0.875rem;
+}
+
+/* ── ATS Panel ──────────────────────────────────────────────── */
+.ats-panel {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+}
+
+.ats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ats-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ats-score-badge {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.ats-score-badge.good {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.ats-score-badge.ok {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+.ats-score-badge.bad {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.ats-bar-wrap { margin-bottom: var(--space-lg); }
+
+.ats-feedback-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ats-feedback-item {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+
+/* ── Actions ────────────────────────────────────────────────── */
+.upload-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.upload-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

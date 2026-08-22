@@ -1,0 +1,282 @@
+[
+  {
+    "id": "google",
+    "name": "Google",
+    "color": "#4285F4",
+    "description": "Google LLC is an American multinational technology company focusing on search engine technology, online advertising, cloud computing, and AI.",
+    "roles": ["Software Engineer", "Data Scientist", "ML Engineer", "SRE"],
+    "avg_package_lpa": "25-45 LPA",
+    "difficulty": "Hard",
+    "rounds": 5,
+    "required_skills": ["Data Structures", "Algorithms", "System Design", "Python", "C++", "Distributed Systems", "OOP", "Problem Solving"],
+    "jd": "Google seeks engineers who can solve complex algorithmic problems, design scalable distributed systems, and collaborate on cutting-edge technology. Strong fundamentals in DSA, system design, and at least one programming language (C++/Java/Python) are essential.",
+    "interview_questions": [
+      {"question": "Find the median of two sorted arrays.", "answer": "Use binary search on the smaller array to partition both arrays such that all elements on the left are less than all elements on the right. Time complexity O(log(min(m,n))).", "type": "Technical", "difficulty": "Hard"},
+      {"question": "Design a URL shortener like bit.ly.", "answer": "Use a base62 encoding of a unique auto-incremented ID. Store mappings in a key-value store (Redis + DB). Add CDN for redirect speed. Handle ~100M URLs/day with horizontal scaling.", "type": "System Design", "difficulty": "Hard"},
+      {"question": "Implement LRU Cache.", "answer": "Use a doubly-linked list + HashMap. O(1) get and put. HashMap stores key→node pointers. List maintains access order — move accessed node to front, evict from tail.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Tell me about a time you resolved a conflict in a team.", "answer": "Structure using STAR method: Situation, Task, Action, Result. Emphasize communication, empathy, and outcome.", "type": "HR", "difficulty": "Easy"},
+      {"question": "How does garbage collection work in Java/Python?", "answer": "Python uses reference counting + cyclic GC. Java uses generational GC (Young/Old gen) with mark-and-sweep. Explain stop-the-world pauses, G1GC in Java 9+.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Design Google Search.", "answer": "Web crawler → Indexer → Inverted Index → Ranking (PageRank + ML) → Query Processor → Cache → CDN. Handle 8.5B searches/day with sharding and replication.", "type": "System Design", "difficulty": "Hard"}
+    ],
+    "reviews": {
+      "difficulty": "Hard",
+      "rounds": 5,
+      "avg_duration_days": 30,
+      "summary": "Google's campus hiring involves 1 online coding round (LeetCode Hard) followed by 4-5 virtual interviews covering DSA, system design, and Googleyness (culture fit). The bar is very high — expect binary tree, graph, and DP problems. Interviewers look for thought process, not just correct answers. Preparation time: 3-6 months.",
+      "key_topics": ["Trees", "Graphs", "Dynamic Programming", "System Design", "Distributed Systems", "Googleyness"],
+      "tips": ["Practice 200+ LeetCode problems", "Focus on explaining your approach clearly", "Mock interviews are very helpful", "Review Google's engineering blog"]
+    }
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "color": "#00A4EF",
+    "description": "Microsoft Corporation develops software, services, devices, and solutions. It is known for Windows, Azure, Office, and GitHub.",
+    "roles": ["Software Engineer", "Program Manager", "Data Scientist", "Cloud Engineer"],
+    "avg_package_lpa": "20-40 LPA",
+    "difficulty": "Hard",
+    "rounds": 4,
+    "required_skills": ["Data Structures", "Algorithms", "OOP", "C#", "Java", "Python", "Azure", "System Design", "Problem Solving"],
+    "jd": "Microsoft looks for engineers with strong OOP fundamentals, clean code practices, and the ability to solve medium-to-hard DSA problems. Cultural fit (growth mindset) is equally important. Azure knowledge is a plus for cloud roles.",
+    "interview_questions": [
+      {"question": "Serialize and deserialize a binary tree.", "answer": "Use BFS with level-order traversal. Serialize: append 'null' for missing nodes. Deserialize: rebuild using a queue. O(n) time and space.", "type": "Technical", "difficulty": "Hard"},
+      {"question": "Design Microsoft Teams.", "answer": "WebSocket for real-time messaging, WebRTC for video/audio, CRDT for collaborative documents. Store messages in distributed DB. CDN for media. Handle millions of concurrent users.", "type": "System Design", "difficulty": "Hard"},
+      {"question": "What is dependency injection and why is it used?", "answer": "DI is a design pattern where dependencies are provided externally rather than created internally. Promotes loose coupling, testability, and follows SOLID principles.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Why do you want to work at Microsoft?", "answer": "Mention growth mindset culture, impactful products (Azure, VS Code, Teams), and how your skills align with their mission to empower every person and organization.", "type": "HR", "difficulty": "Easy"},
+      {"question": "Find all permutations of a string.", "answer": "Use backtracking: swap current index with each subsequent index, recurse, then swap back. Time complexity O(n!). Space O(n) for recursion stack.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Explain SOLID principles.", "answer": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion. Each principle promotes maintainable, extensible, and testable code design.", "type": "Technical", "difficulty": "Medium"}
+    ],
+    "reviews": {
+      "difficulty": "Hard",
+      "rounds": 4,
+      "avg_duration_days": 21,
+      "summary": "Microsoft campus hiring starts with an online coding test (2-3 medium problems). Followed by 3 technical interviews covering DSA, OOP, and project discussions. Final round with a senior engineer focuses on problem-solving approach and culture fit. Growth mindset is key. Expect C++/Java/Python questions.",
+      "key_topics": ["OOP", "Trees", "Linked Lists", "Recursion", "System Design", "Growth Mindset"],
+      "tips": ["Review OOP concepts deeply", "Prepare projects to discuss in depth", "Practice explaining code out loud", "Read about Microsoft's culture"]
+    }
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "color": "#FF9900",
+    "description": "Amazon.com Inc. is a multinational technology company focusing on e-commerce, cloud computing (AWS), AI, and digital streaming.",
+    "roles": ["SDE I", "Data Engineer", "ML Engineer", "Solutions Architect"],
+    "avg_package_lpa": "18-35 LPA",
+    "difficulty": "Hard",
+    "rounds": 4,
+    "required_skills": ["Data Structures", "Algorithms", "AWS", "System Design", "Java", "Python", "Leadership Principles", "OOP"],
+    "jd": "Amazon SDEs must demonstrate strong DSA skills, AWS knowledge, and alignment with Amazon's 16 Leadership Principles. Behavioral questions are as important as technical ones. Expect bar raiser rounds.",
+    "interview_questions": [
+      {"question": "Word Break Problem — can a string be segmented into dictionary words?", "answer": "Use dynamic programming. dp[i] = true if s[0..i] can be segmented. For each i, check all j < i where dp[j] is true and s[j..i] is in the dictionary. O(n²) time.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Design Amazon's order management system.", "answer": "Microservices: Order Service, Inventory Service, Payment Service, Notification Service. Event-driven via Kafka. Orders stored in DynamoDB. Saga pattern for distributed transactions.", "type": "System Design", "difficulty": "Hard"},
+      {"question": "Tell me about a time you took ownership of a failing project.", "answer": "STAR format. Focus on Amazon LP: Ownership. Describe how you identified root cause, took initiative without being asked, and drove the project to completion.", "type": "HR", "difficulty": "Medium"},
+      {"question": "What are the differences between SQL and NoSQL databases?", "answer": "SQL: structured schema, ACID transactions, vertical scaling, joins. NoSQL: flexible schema, BASE model, horizontal scaling, document/key-value/graph types. Choose based on use case.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Implement a stack that supports push, pop, and getMin in O(1).", "answer": "Use two stacks: main and min_stack. Push to both; push to min_stack only if new value ≤ current min. Pop from both when popping the current min.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Describe Amazon's Leadership Principles and how you embody them.", "answer": "Pick 3-4 LPs (Customer Obsession, Bias for Action, Deliver Results, Invent and Simplify). For each, give a real example from projects or academics using STAR format.", "type": "HR", "difficulty": "Medium"}
+    ],
+    "reviews": {
+      "difficulty": "Hard",
+      "rounds": 4,
+      "avg_duration_days": 14,
+      "summary": "Amazon's hiring has an online assessment (2 coding + 1 work simulation), then 4 rounds: 1 coding + 3 behavioral (Leadership Principles). LP questions are non-negotiable. Prepare 15+ STAR stories mapped to LPs. Technical bar: LeetCode medium to hard. Bar Raiser round is toughest.",
+      "key_topics": ["Dynamic Programming", "Arrays", "Graphs", "AWS Basics", "Leadership Principles", "System Design"],
+      "tips": ["Memorize all 16 Leadership Principles", "Prepare STAR stories for every LP", "Practice medium LeetCode daily", "Know AWS core services: S3, EC2, Lambda, DynamoDB"]
+    }
+  },
+  {
+    "id": "tcs",
+    "name": "TCS",
+    "color": "#1E88E5",
+    "description": "Tata Consultancy Services is India's largest IT services company, offering IT, consulting, and business process services globally.",
+    "roles": ["Systems Engineer", "Developer", "Data Analyst", "Business Analyst"],
+    "avg_package_lpa": "3.6-7 LPA",
+    "difficulty": "Easy",
+    "rounds": 3,
+    "required_skills": ["C", "Java", "Python", "SQL", "OOP", "Data Structures", "Aptitude", "Communication"],
+    "jd": "TCS hires B.Tech freshers via TCS NQT (National Qualifier Test). Strong aptitude, basic programming in C/Java/Python, and good communication skills are required. Domain knowledge is a bonus.",
+    "interview_questions": [
+      {"question": "Write a program to reverse a linked list.", "answer": "Iterative: use three pointers (prev, curr, next). Traverse and reverse links one by one. O(n) time, O(1) space. Recursive: reverse from the last node backward.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "What is polymorphism in OOP?", "answer": "Polymorphism allows objects of different classes to be treated as objects of a common base class. Types: compile-time (method overloading) and runtime (method overriding via inheritance).", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Tell me about yourself.", "answer": "Cover: name, B.Tech branch and college, key projects/internships, technical skills, and why you're excited about TCS. Keep it under 2 minutes. End with how you can contribute.", "type": "HR", "difficulty": "Easy"},
+      {"question": "What is the difference between Array and ArrayList in Java?", "answer": "Array: fixed size, can hold primitives, no built-in methods. ArrayList: dynamic size, only objects (autoboxing), rich API. ArrayList is slower due to autoboxing overhead.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "A train travels 60 km/h for 2 hours then 80 km/h for 3 hours. What is the average speed?", "answer": "Total distance = (60×2) + (80×3) = 120 + 240 = 360 km. Total time = 5 hours. Average speed = 360/5 = 72 km/h.", "type": "Aptitude", "difficulty": "Easy"},
+      {"question": "Where do you see yourself in 5 years?", "answer": "Express desire to grow within TCS — take on complex projects, earn certifications (AWS, Azure), move into a senior/lead role, and contribute to digital transformation initiatives.", "type": "HR", "difficulty": "Easy"}
+    ],
+    "reviews": {
+      "difficulty": "Easy",
+      "rounds": 3,
+      "avg_duration_days": 7,
+      "summary": "TCS NQT has 4 sections: Verbal, Reasoning, Numerical, and Coding (1-2 easy problems). Followed by a Technical interview (basic OOP, C/Java, SQL), then an HR interview. Dress professionally. Communication matters as much as technical knowledge. Very campus-friendly process.",
+      "key_topics": ["OOP basics", "SQL", "C/Java fundamentals", "Aptitude", "Communication", "Resume projects"],
+      "tips": ["Practice TCS NQT previous papers", "Brush up OOP concepts", "Be confident in HR round", "Know your resume projects well"]
+    }
+  },
+  {
+    "id": "infosys",
+    "name": "Infosys",
+    "color": "#007CC3",
+    "description": "Infosys is a global IT services and consulting company headquartered in Bengaluru, known for digital transformation and enterprise solutions.",
+    "roles": ["Systems Engineer", "Technology Analyst", "Digital Specialist"],
+    "avg_package_lpa": "3.6-9 LPA",
+    "difficulty": "Easy",
+    "rounds": 3,
+    "required_skills": ["Java", "Python", "SQL", "OOP", "Aptitude", "Communication", "Problem Solving"],
+    "jd": "Infosys InfyTQ platform is used for campus hiring. Candidates need strong aptitude, programming basics in Java/Python, and good communication. Infosys focuses on learning agility and attitude.",
+    "interview_questions": [
+      {"question": "What is the difference between overloading and overriding?", "answer": "Overloading: same method name, different parameters, resolved at compile-time. Overriding: subclass redefines parent method with same signature, resolved at runtime. Overriding requires inheritance.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Write SQL query to find the second highest salary.", "answer": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees); Or use: SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Why do you want to join Infosys?", "answer": "Mention: global presence, learning culture (Infosys Learning Platform), diverse projects, digital transformation focus, and structured career growth from Systems Engineer to senior roles.", "type": "HR", "difficulty": "Easy"},
+      {"question": "Explain the concept of normalization in databases.", "answer": "Normalization organizes data to reduce redundancy. 1NF: atomic values. 2NF: no partial dependency. 3NF: no transitive dependency. BCNF: every determinant is a candidate key.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "What are design patterns? Name a few.", "answer": "Reusable solutions to common software problems. Creational: Singleton, Factory. Structural: Adapter, Decorator. Behavioral: Observer, Strategy. They improve code maintainability.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Describe a project you're proud of.", "answer": "Describe the problem, your role, technologies used, challenges faced, and impact. Quantify results where possible (e.g., 'reduced load time by 40%'). Relate it to Infosys's work.", "type": "HR", "difficulty": "Easy"}
+    ],
+    "reviews": {
+      "difficulty": "Easy",
+      "rounds": 3,
+      "avg_duration_days": 5,
+      "summary": "Infosys campus process: Online test (InfyTQ) with aptitude + coding (easy problems). Technical HR interview covers OOP, SQL, and resume projects. Then an HR interview. Very friendly interviewers. Focus on attitude, willingness to learn, and clear communication rather than advanced tech.",
+      "key_topics": ["OOP", "SQL", "Basic algorithms", "Communication", "Resume projects"],
+      "tips": ["Complete InfyTQ certification before interview", "Practice basic SQL queries", "Prepare answers for common HR questions", "Be honest about your skills"]
+    }
+  },
+  {
+    "id": "wipro",
+    "name": "Wipro",
+    "color": "#341C6B",
+    "description": "Wipro Limited is an Indian multinational IT, consulting, and business process services company headquartered in Bengaluru.",
+    "roles": ["Project Engineer", "Developer", "Business Analyst", "Quality Engineer"],
+    "avg_package_lpa": "3.5-6.5 LPA",
+    "difficulty": "Easy",
+    "rounds": 3,
+    "required_skills": ["C", "Java", "Python", "SQL", "OOP", "Aptitude", "Verbal", "Logical Reasoning"],
+    "jd": "Wipro Elite NLTH (National Level Talent Hunt) is the campus hiring test. Aptitude, essay writing, and coding round. Technical + HR interviews follow. Basic programming and OOP are sufficient.",
+    "interview_questions": [
+      {"question": "Find the factorial of a number using recursion.", "answer": "def factorial(n): return 1 if n<=1 else n * factorial(n-1). Base case: n=0 or 1 returns 1. Stack depth equals n. Iterative version preferred for large n to avoid stack overflow.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "What is the difference between TCP and UDP?", "answer": "TCP: connection-oriented, reliable, ordered delivery, error checking (HTTP, FTP). UDP: connectionless, faster, no guarantee of delivery or order (video streaming, DNS, gaming).", "type": "Technical", "difficulty": "Easy"},
+      {"question": "What are your strengths and weaknesses?", "answer": "Strength: Choose a technical skill backed by evidence (e.g., problem-solving via projects). Weakness: Choose something real but improvable, and mention what you're doing to improve it.", "type": "HR", "difficulty": "Easy"},
+      {"question": "What is a primary key vs foreign key?", "answer": "Primary key: uniquely identifies each row, cannot be NULL. Foreign key: references primary key of another table, enforces referential integrity between tables.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Write a program to check if a number is prime.", "answer": "Check divisibility from 2 to sqrt(n). If any divisor found, not prime. O(sqrt(n)) time. Edge cases: 0, 1 are not prime. 2 is prime.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Are you willing to relocate?", "answer": "Express flexibility and willingness to relocate as per project requirements. Mention that you're excited about the opportunity regardless of location.", "type": "HR", "difficulty": "Easy"}
+    ],
+    "reviews": {
+      "difficulty": "Easy",
+      "rounds": 3,
+      "avg_duration_days": 5,
+      "summary": "Wipro NLTH includes aptitude, essay writing, and 1-2 easy coding problems. Then a technical interview (30 mins, basic OOP and programming), followed by an HR interview. Very fresher-friendly. Essay writing is often on current tech topics (AI, cloud computing). Focus on clear communication.",
+      "key_topics": ["OOP basics", "C/Java/Python basics", "Aptitude", "Essay writing", "Communication"],
+      "tips": ["Practice essay writing on tech topics", "Revise basic OOP and DBMS", "Be confident and articulate", "Review your final year project"]
+    }
+  },
+  {
+    "id": "accenture",
+    "name": "Accenture",
+    "color": "#A100FF",
+    "description": "Accenture is a global professional services company offering IT services, consulting, and digital transformation solutions.",
+    "roles": ["Associate Software Engineer", "Analyst", "Cloud Associate", "Data Engineer"],
+    "avg_package_lpa": "4.5-9 LPA",
+    "difficulty": "Easy",
+    "rounds": 3,
+    "required_skills": ["Java", "Python", "SQL", "OOP", "Cloud Basics", "Aptitude", "Communication", "Agile"],
+    "jd": "Accenture hires through an online test (Cognitive + Technical + Communication), followed by a Technical + HR interview. Basic programming, cloud awareness, and communication skills are key.",
+    "interview_questions": [
+      {"question": "Explain the difference between abstract class and interface in Java.", "answer": "Abstract class: can have method implementations, constructors, instance variables. Interface: only abstract methods (before Java 8), no constructors. A class can implement multiple interfaces but extend only one abstract class.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "What is cloud computing? Name the service models.", "answer": "Cloud computing is on-demand delivery of IT resources over the internet. Service models: IaaS (EC2/VMs), PaaS (Heroku/App Engine), SaaS (Gmail/Salesforce). Deployment: Public, Private, Hybrid.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Describe a challenge you overcame in college.", "answer": "STAR format. Choose a meaningful challenge (project failure, team conflict, or academic difficulty). Focus on your problem-solving approach, persistence, and the positive outcome.", "type": "HR", "difficulty": "Easy"},
+      {"question": "What is the difference between a process and a thread?", "answer": "Process: independent program with own memory space. Thread: lightweight unit within a process, shares memory. Context switching between threads is faster. Threads can cause race conditions.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "Write SQL to find departments with more than 10 employees.", "answer": "SELECT department_id, COUNT(*) as emp_count FROM employees GROUP BY department_id HAVING COUNT(*) > 10;", "type": "Technical", "difficulty": "Easy"},
+      {"question": "What do you know about Accenture's business?", "answer": "Mention: 5 business groups (Strategy & Consulting, Technology, Operations, Industry X, Song), focus on digital transformation, AI/cloud services, and global presence in 120+ countries.", "type": "HR", "difficulty": "Easy"}
+    ],
+    "reviews": {
+      "difficulty": "Easy",
+      "rounds": 3,
+      "avg_duration_days": 7,
+      "summary": "Accenture campus process: Online assessment with cognitive, technical, and communication modules. Then a virtual Technical interview (OOP, Java/Python basics, SQL, and resume discussion). Final HR interview is conversational. Focus on articulating your projects clearly. Dress professionally for virtual interviews.",
+      "key_topics": ["OOP", "SQL", "Cloud basics", "Communication", "Resume projects", "Current tech trends"],
+      "tips": ["Practice typing speed and grammar for communication module", "Know cloud basics (AWS/Azure intro)", "Prepare a 2-min project pitch", "Be enthusiastic about digital transformation"]
+    }
+  },
+  {
+    "id": "deloitte",
+    "name": "Deloitte",
+    "color": "#86BC25",
+    "description": "Deloitte is one of the Big Four accounting firms, offering consulting, financial advisory, risk management, and technology services.",
+    "roles": ["Analyst", "Consultant", "Technology Analyst", "Data Analyst"],
+    "avg_package_lpa": "6-12 LPA",
+    "difficulty": "Medium",
+    "rounds": 3,
+    "required_skills": ["Python", "SQL", "Data Analysis", "Excel", "Communication", "Problem Solving", "Business Acumen", "Consulting Skills"],
+    "jd": "Deloitte looks for analytical thinking, communication, and basic tech skills. Roles involve consulting, data analysis, and digital transformation projects. Business and tech acumen both matter.",
+    "interview_questions": [
+      {"question": "A client's sales dropped 20% last quarter. How would you diagnose the problem?", "answer": "Framework: Issue Tree. Segment by product/region/customer. Check: external (market, competition) vs internal (operations, pricing, marketing). Hypothesize → data analysis → root cause → recommendation.", "type": "Technical", "difficulty": "Medium"},
+      {"question": "What is the difference between VLOOKUP and INDEX MATCH in Excel?", "answer": "VLOOKUP: searches left-to-right, fixed column index, slower for large datasets. INDEX MATCH: more flexible, can search in any direction, no column number dependency, better performance.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Why consulting? Why Deloitte specifically?", "answer": "Mention: variety of problems, exposure to multiple industries, accelerated learning, and Deloitte's specific strengths (e.g., USI (Deloitte India) scale, Big4 brand, USI campus hiring reputation).", "type": "HR", "difficulty": "Easy"},
+      {"question": "Write Python code to find duplicates in a list.", "answer": "seen = set(); dupes = [x for x in lst if x in seen or seen.add(x)]. Or use Counter from collections: {k:v for k,v in Counter(lst).items() if v>1}. O(n) time.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Explain a data-driven decision you made in a project.", "answer": "Describe: the problem, data you collected, analysis performed (even simple statistics), insight derived, and the decision/outcome. Quantify impact if possible.", "type": "HR", "difficulty": "Medium"},
+      {"question": "How would you improve the UX of a banking app?", "answer": "User research → pain points identification → solutions: simplified navigation, biometric login, instant notifications, better transaction categorization, AI-powered insights, accessibility features.", "type": "Technical", "difficulty": "Medium"}
+    ],
+    "reviews": {
+      "difficulty": "Medium",
+      "rounds": 3,
+      "avg_duration_days": 14,
+      "summary": "Deloitte campus process: Online aptitude + verbal test. Group discussion or case study round. Technical + HR interview focusing on analytical ability, communication, and tech fundamentals. For tech roles, expect Python/SQL and a small case study. Personality and articulation matter a lot.",
+      "key_topics": ["Analytical reasoning", "SQL/Python basics", "Case analysis", "Communication", "Business awareness"],
+      "tips": ["Practice case study frameworks (McKinsey/Deloitte style)", "Read business news daily", "Prepare data analysis examples from projects", "Work on structured communication"]
+    }
+  },
+  {
+    "id": "cognizant",
+    "name": "Cognizant",
+    "color": "#1A5276",
+    "description": "Cognizant is a multinational IT services company headquartered in New Jersey, focusing on digital, technology, and consulting services.",
+    "roles": ["Programmer Analyst Trainee", "Developer", "QA Engineer", "Data Analyst"],
+    "avg_package_lpa": "3.5-6 LPA",
+    "difficulty": "Easy",
+    "rounds": 3,
+    "required_skills": ["C", "Java", "Python", "SQL", "OOP", "Aptitude", "Communication"],
+    "jd": "Cognizant recruits through GenC and GenC Elevate programs. Basic programming, OOP, and SQL are tested. Aptitude and communication are critical for GenC. GenC Elevate requires stronger coding skills.",
+    "interview_questions": [
+      {"question": "What is the difference between stack and queue?", "answer": "Stack: LIFO (Last In First Out), operations push/pop. Queue: FIFO (First In First Out), operations enqueue/dequeue. Stack used in function calls, expression evaluation. Queue in BFS, task scheduling.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Write a SQL query to find the 3rd highest salary.", "answer": "SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2; Or: SELECT salary FROM employees WHERE salary = (SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2);", "type": "Technical", "difficulty": "Easy"},
+      {"question": "How do you handle working under tight deadlines?", "answer": "Mention: prioritization, breaking tasks into smaller chunks, communicating early if blocked, staying focused, and giving a real example from college projects or internships.", "type": "HR", "difficulty": "Easy"},
+      {"question": "What is exception handling in Java?", "answer": "Mechanism to handle runtime errors. try block contains code that may throw. catch handles specific exceptions. finally always executes. throw/throws for custom exceptions. Prevents abnormal program termination.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "Find the GCD of two numbers.", "answer": "Use Euclidean algorithm: gcd(a,b) = gcd(b, a%b) until b=0, then return a. O(log(min(a,b))) time. Much faster than checking all common divisors.", "type": "Technical", "difficulty": "Easy"},
+      {"question": "What are your hobbies outside of academics?", "answer": "Mention hobbies that demonstrate positive traits: open source contributions → initiative, competitive coding → problem solving, sports → teamwork. Connect them to professional qualities.", "type": "HR", "difficulty": "Easy"}
+    ],
+    "reviews": {
+      "difficulty": "Easy",
+      "rounds": 3,
+      "avg_duration_days": 5,
+      "summary": "Cognizant GenC: Online test (aptitude + reasoning + verbal + basic coding). Technical interview covers OOP, C/Java basics, and resume projects. HR interview is friendly and standard. GenC Elevate has a slightly harder coding bar. Very mass recruiter — qualifying the online test is the main challenge.",
+      "key_topics": ["OOP", "C/Java basics", "SQL basics", "Aptitude", "Resume projects", "Communication"],
+      "tips": ["Practice previous GenC papers", "Keep your resume projects explanation ready", "Aptitude and English grammar are important", "Be positive and enthusiastic in HR round"]
+    }
+  },
+  {
+    "id": "goldman_sachs",
+    "name": "Goldman Sachs",
+    "color": "#D4A017",
+    "description": "Goldman Sachs is a leading global investment banking, securities, and investment management firm headquartered in New York.",
+    "roles": ["Technology Analyst", "Quantitative Analyst", "Software Engineer", "Risk Analyst"],
+    "avg_package_lpa": "20-50 LPA",
+    "difficulty": "Hard",
+    "rounds": 5,
+    "required_skills": ["Data Structures", "Algorithms", "C++", "Python", "Mathematics", "Probability", "Statistics", "System Design", "Financial Concepts", "Problem Solving"],
+    "jd": "Goldman Sachs Technology Analyst role requires exceptional DSA skills, mathematical aptitude, and ability to work in a high-performance engineering environment. Financial domain knowledge is a significant advantage.",
+    "interview_questions": [
+      {"question": "Given a stream of integers, find the running median.", "answer": "Use two heaps: max-heap for lower half, min-heap for upper half. Balance heaps to ensure size difference ≤ 1. Median is max of lower heap (odd count) or average of both tops (even). O(log n) per insert.", "type": "Technical", "difficulty": "Hard"},
+      {"question": "Design a trading system that handles 1M transactions per second.", "answer": "Event-driven architecture, LMAX Disruptor pattern for low-latency. In-memory order book, co-location with exchanges, kernel bypass networking (DPDK), microsecond-level latency requirements.", "type": "System Design", "difficulty": "Hard"},
+      {"question": "A stock has probability 0.6 of going up each day. What's the probability it goes up at least 3 of 5 days?", "answer": "Binomial distribution: P(X≥3) = P(3) + P(4) + P(5). Using B(5, 0.6): P(3)=C(5,3)×0.6³×0.4²=0.3456, P(4)=C(5,4)×0.6⁴×0.4=0.2592, P(5)=0.6⁵=0.0778. Total ≈ 0.683.", "type": "Technical", "difficulty": "Hard"},
+      {"question": "Why investment banking technology? Why Goldman Sachs?", "answer": "Mention: high-impact, low-latency systems, intersection of finance and engineering, GS's engineering culture (Engineering Excellence), Marcus platform, and reputation for talent density.", "type": "HR", "difficulty": "Medium"},
+      {"question": "Implement a thread-safe queue.", "answer": "Use mutex lock for push/pop operations. Or use std::queue with std::mutex and std::condition_variable. Signal consumer on push, wait on pop if empty. Consider lock-free queue with atomic compare-and-swap for performance.", "type": "Technical", "difficulty": "Hard"},
+      {"question": "What is Value at Risk (VaR) and how is it calculated?", "answer": "VaR quantifies maximum potential loss over a time period at a given confidence level. Methods: Historical simulation, Variance-Covariance (parametric), Monte Carlo simulation. E.g., '1-day 95% VaR = $1M' means 5% chance of losing more than $1M in a day.", "type": "Technical", "difficulty": "Hard"}
+    ],
+    "reviews": {
+      "difficulty": "Hard",
+      "rounds": 5,
+      "avg_duration_days": 30,
+      "summary": "Goldman Sachs hiring: Online HackerRank test (2-3 hard algo problems + MCQ on CS fundamentals). 5 rounds including: 2 coding interviews, 1 system design, 1 quantitative reasoning, 1 HR/motivation. Exceptional bar. Finance domain knowledge differentiates candidates. Expect probability, statistics, and financial math questions.",
+      "key_topics": ["Advanced DSA", "Probability & Statistics", "System Design", "Financial basics", "C++/Python", "Quantitative reasoning"],
+      "tips": ["Study financial concepts (options, derivatives, risk)", "Practice competitive programming (Codeforces Div 1)", "Review probability and statistics thoroughly", "Prepare quantitative puzzles and brain teasers"]
+    }
+  }
+]
