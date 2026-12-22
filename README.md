@@ -1,5 +1,9 @@
 # CareerBoost AI 🚀
 
+**[Try CareerBoost AI](https://cyberakhil.github.io/CareerBoost-AI/)**
+
+The live demo checks your resume in your browser. Compare skills across 10 companies, practise 60 interview questions and follow a six-week study plan. The demo uses keyword matching and runs without the Gemini backend.
+
 > **Intelligent Placement Assistant for B.Tech Students**  
 > Powered by Google Gemini AI + RAG Pipeline + FastAPI + React
 
