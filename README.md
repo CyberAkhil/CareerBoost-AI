@@ -2,10 +2,11 @@
 
 **[Try CareerBoost AI](https://cyberakhil.github.io/CareerBoost-AI/)**
 
-The live demo checks your resume in your browser. Compare skills across 10 companies, practise 60 interview questions and follow a six-week study plan. The demo uses keyword matching and runs without the Gemini backend.
+## Cloud deployment
 
-> **Intelligent Placement Assistant for B.Tech Students**  
-> Powered by Google Gemini AI + RAG Pipeline + FastAPI + React
+[GitHub Pages](https://cyberakhil.github.io/CareerBoost-AI/) serves the website from the `gh-pages` branch. Your browser reads the resume and matches keywords against 10 company profiles. You can also practise 60 questions and follow a six-week study plan.
+
+We plan to use an AI model to summarise skill gaps and suggest exercises for the selected company. The public demo runs entirely in the browser. The React and FastAPI setup below describes the full application for local development.
 
 ---
 
@@ -14,7 +15,7 @@ The live demo checks your resume in your browser. Compare skills across 10 compa
 ```
 CareerBoost/
 ├── frontend/     # React + Vite SPA
-└── backend/      # FastAPI + RAG + Gemini AI
+└── backend/      # FastAPI + RAG + AI model
 ```
 
 ## Tech Stack
@@ -23,7 +24,7 @@ CareerBoost/
 |---|---|
 | Frontend | React 19 + Vite + React Router v6 |
 | Backend | FastAPI + Uvicorn (Python) |
-| AI | Google Gemini 1.5 Flash + RAG pipeline |
+| AI | AI model with retrieval-augmented generation (RAG) |
 | Job discovery | WebCMD + LinkedIn adapter (source-grounded) |
 | Vector Store | In-memory TF-IDF (pure Python, no C++ needed) |
 | Resume Parsing | PyMuPDF |
@@ -52,10 +53,7 @@ venv\Scripts\activate      # Windows
 # Install dependencies
 pip install -r requirements.txt
 
-# Configure environment
-# Edit .env and add your API keys:
-#   GEMINI_API_KEY=your_key_here
-#   MONGODB_URI=your_mongodb_atlas_uri (optional)
+# For optional AI model access, see the configuration notes below.
 
 # Start the server
 uvicorn main:app --reload --port 8000
@@ -82,14 +80,9 @@ Frontend will be available at: `http://localhost:5173`
 
 ---
 
-## Getting a Gemini API Key (Free)
+## AI model configuration
 
-1. Visit [Google AI Studio](https://aistudio.google.com/app/apikey)
-2. Click "Create API Key"
-3. Copy the key
-4. Paste into `backend/.env` as `GEMINI_API_KEY=your_key`
-
-> **Without an API key:** The app works in mock mode with realistic pre-generated responses.
+The backend can use an AI model to analyse a resume against the selected company profile. For local testing without a key, the backend returns sample responses. For live analysis, set the server environment variable read by `backend/services/llm_service.py`. Keep credentials out of Git and the public website.
 
 ---
 
@@ -127,7 +120,7 @@ Google · Microsoft · Amazon · TCS · Infosys · Wipro · Accenture · Deloitt
 ```
 +-------------+      +--------------+      +-----------------+
 |  Frontend   | ---> |   Backend    | ---> |   AI/ML Layer   |
-|  (React)    | <--- |  (FastAPI)   | <--- |  (RAG + Gemini) |
+|  (React)    | <--- |  (FastAPI)   | <--- |  (RAG + model)  |
 +-------------+      +------+-------+      +--------+--------+
                             |                        |
                      +------v-------+        +-------v--------+
@@ -182,7 +175,7 @@ backend/
 ├── services/
 │   ├── pdf_parser.py         # PyMuPDF text extraction
 │   ├── ats_checker.py        # Rule-based ATS scoring
-│   └── llm_service.py        # Gemini AI integration
+│   └── llm_service.py        # AI model integration
 ├── db/
 │   └── vector_store.py       # TF-IDF RAG vector store
 ├── data/
